@@ -1,0 +1,42 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO: Configure cloud provider OIDC authentication
+      # - name: Configure AWS credentials (OIDC)
+      #   uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #     role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+      #     aws-region: us-east-1
+
+      - name: Build and push image
+        run: |
+          echo "TODO: Build and push Docker image to staging registry"
+          # docker build -t $REGISTRY/${{ github.repository }}:staging-${{ github.sha }} .
+          # docker push $REGISTRY/${{ github.repository }}:staging-${{ github.sha }}
+
+      - name: Deploy to staging
+        run: |
+          echo "TODO: Deploy to staging environment"
+          # helm upgrade --install ${{ github.event.repository.name }} ./chart \
+          #   --set image.tag=staging-${{ github.sha }} \
+          #   --namespace staging --wait --timeout 10m
+
+      - name: Smoke tests
+        run: |
+          echo "TODO: Run smoke tests against staging"
+          # curl --fail https://staging.example.com/health

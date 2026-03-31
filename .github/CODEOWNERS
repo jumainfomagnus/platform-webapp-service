@@ -1,0 +1,28 @@
+# .github/CODEOWNERS
+#
+# These owners are automatically requested for review on pull requests.
+# Last matching pattern takes precedence.
+
+# Global owners — required reviewers for all files
+*                           @jumainfomagnus
+
+# Application source code
+src/                        @jumainfomagnus
+
+# Test suite
+tests/                      @jumainfomagnus
+
+# CI/CD and infrastructure workflows
+.github/workflows/          @jumainfomagnus
+Dockerfile                  @jumainfomagnus
+docker-compose.yml          @jumainfomagnus
+
+# Security policy
+SECURITY.md                 @jumainfomagnus
+
+# Documentation
+docs/                       @jumainfomagnus
+
+# Dependency manifests
+package.json                @jumainfomagnus
+package-lock.json           @jumainfomagnus
